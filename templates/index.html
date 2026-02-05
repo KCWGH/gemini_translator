@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>GeminiTranslator</title>
+    <link rel="stylesheet" href="static/css/style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <main class="translator-board">
+            <div class="lang-switch-wrapper">
+                <div class="lang-switch" id="langSwitch">
+                    <div class="lang-option active" data-source="ko" data-target="uk">🇰🇷 ⇄ 🇺🇦</div>
+                    <div class="lang-option" data-source="uk" data-target="ko">🇺🇦 ⇄ 🇰🇷</div>
+                </div>
+            </div>
+
+            <div class="input-action-group">
+                <div class="input-container">
+                    <textarea id="sourceText" placeholder="번역할 내용을 입력하세요"></textarea>
+                </div>
+                <button class="btn-translate" id="btnTranslate">번역하기</button>
+            </div>
+        </main>
+
+        <div class="loading-bar" id="loader">
+            <div class="loading-inner"></div>
+        </div>
+
+        <section class="result-board" id="results">
+            <div class="result-section">
+                <div class="result-header">
+                    <span class="result-label" id="targetLabel">우크라이나어</span>
+                    <div class="action-btns">
+                        <button class="icon-btn" onclick="shareToTelegram('translatedText')" title="텔레그램으로 공유">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701-.331 4.955c.488 0 .702-.223.973-.486l2.339-2.275 4.865 3.593c.897.494 1.54.239 1.763-.829l3.193-15.039c.328-1.314-.501-1.91-1.36-.526z" />
+                            </svg>
+                        </button>
+                        <button class="icon-btn" onclick="copyToClipboard('translatedText')" title="복사">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M16 1H4C2.9 1 2 1.9 2 3V17H4V3H16V1ZM19 5H8C6.9 5 6 5.9 6 7V21C6 22.1 6.9 23 8 23H19C20.1 23 21 22.1 21 21V7C21 5.9 20.1 5 19 5ZM19 21H8V7H19V21Z" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="result-text" id="translatedText"></div>
+            </div>
+
+            <div class="result-section verification-section">
+                <div class="result-header">
+                    <span class="result-label">영문 검증</span>
+                    <div class="action-btns">
+                        <button class="icon-btn" onclick="shareToTelegram('verificationText')" title="텔레그램으로 공유">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701-.331 4.955c.488 0 .702-.223.973-.486l2.339-2.275 4.865 3.593c.897.494 1.54.239 1.763-.829l3.193-15.039c.328-1.314-.501-1.91-1.36-.526z" />
+                            </svg>
+                        </button>
+                        <button class="icon-btn" onclick="copyToClipboard('verificationText')" title="복사">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M16 1H4C2.9 1 2 1.9 2 3V17H4V3H16V1ZM19 5H8C6.9 5 6 5.9 6 7V21C6 22.1 6.9 23 8 23H19C20.1 23 21 22.1 21 21V7C21 5.9 20.1 5 19 5ZM19 21H8V7H19V21Z" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="result-text" id="verificationText"></div>
+            </div>
+        </section>
+    </div>
+
+    <script src="static/js/script.js"></script>
+</body>
+
+</html>
