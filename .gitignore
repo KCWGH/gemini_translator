@@ -2,7 +2,11 @@ venv/
 .env
 __pycache__/
 *.pyc
-server.log
+*.log
 .DS_Store
 .vscode/
+.idea/
 *.swp
+build/
+dist/
+*.egg-info/
